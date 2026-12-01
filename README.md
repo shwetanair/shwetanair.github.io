@@ -1,4 +1,5 @@
-# Portfolio (Astro + TypeScript + Tailwind v4)
+# Portfolio 
+## Tech Stack: Astro + TypeScript + Tailwind v4
 
 M0 foundations. Design tokens live in `src/styles/global.css` (source of truth: `style-guide.md`).
 
