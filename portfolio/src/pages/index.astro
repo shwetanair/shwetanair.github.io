@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+
+const swatches = [
+  { name: 'brand', cls: 'bg-brand' },
+  { name: 'text-strong', cls: 'bg-text-strong' },
+  { name: 'text-weak', cls: 'bg-text-weak' },
+  { name: 'stroke-strong', cls: 'bg-stroke-strong' },
+  { name: 'stroke-weak', cls: 'bg-stroke-weak' },
+  { name: 'fill', cls: 'bg-fill border border-stroke-weak' },
+];
+---
+
+<Base>
+  <main class="mx-auto max-w-4xl px-md py-2xl">
+    <h1 class="text-3xl font-bold md:text-4xl">Portfolio: M0 foundations</h1>
+    <p class="text-lg text-text-weak mt-sm max-w-prose">
+      Tokens, fonts and build are wired. Sections arrive in M1 to M7.
+    </p>
+    <ul class="mt-xl grid grid-cols-2 gap-md md:grid-cols-3">
+      {
+        swatches.map((s) => (
+          <li class="bg-background border-stroke-weak rounded-md border p-sm shadow-raised">
+            <div class={`h-xl rounded-sm ${s.cls}`} />
+            <p class="text-sm text-text-weak mt-xs">{s.name}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Base>
