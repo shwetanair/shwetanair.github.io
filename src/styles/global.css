@@ -59,8 +59,7 @@
   --color-fill: var(--c-fill);
   --color-background: var(--c-bg);
 
-  --font-sans:
-    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -108,4 +107,35 @@
   --shadow-overlay:
     0 12px 32px -4px rgb(var(--shadow-rgb) / calc(0.14 * var(--shadow-k))),
     0 4px 12px -2px rgb(var(--shadow-rgb) / calc(0.06 * var(--shadow-k)));
+}
+
+@layer base {
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html {
+    scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* Fill the notch area so the sticky header does not show content behind it. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    background: var(--c-bg);
+    z-index: 20;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 30;
 }

@@ -3,7 +3,9 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
-  "engines": { "node": ">=20.3" },
+  "engines": {
+    "node": ">=20.3"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -11,21 +13,29 @@
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --check .",
-    "format:write": "prettier --write ."
+    "format:write": "prettier --write .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
-    "astro": "^5.0.0",
+    "astro": "^7.4.14",
     "tailwindcss": "^4.1.0",
     "@tailwindcss/vite": "^4.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.0",
     "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.50.0",
     "eslint": "^9.0.0",
     "eslint-plugin-astro": "^1.0.0",
     "prettier": "^3.0.0",
     "prettier-plugin-astro": "^0.14.0",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.7": true,
+    "fsevents@2.3.3": true,
+    "sharp@0.34.5": true
   }
 }

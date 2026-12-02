@@ -1,0 +1,132 @@
+---
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<a
+  href="#main"
+  class="bg-brand text-background rounded-sm px-sm py-xs sr-only focus:not-sr-only focus:fixed focus:top-sm focus:left-sm focus:z-50"
+>
+  Skip to content
+</a>
+
+<header class="site-header bg-background border-stroke-weak border-b">
+  <div class="min-h-2xl px-md gap-xs mx-auto flex max-w-5xl items-center">
+    <a href="#home" class="text-lg font-bold tracking-tight mr-auto">Your Name</a>
+
+    <nav
+      id="site-nav"
+      aria-label="Primary"
+      data-open="false"
+      class="bg-background border-stroke-weak shadow-overlay px-md pb-sm absolute inset-x-0 top-full hidden border-b data-[open=true]:block md:static md:flex md:border-0 md:p-0 md:shadow-none"
+    >
+      <ul class="flex flex-col md:flex-row md:gap-2xs">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="min-h-xl px-sm text-text-weak hover:bg-fill hover:text-text-strong aria-[current=true]:text-brand flex items-center rounded-sm font-medium"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle dark mode"
+      aria-pressed="false"
+      class="min-h-xl min-w-xl border-stroke-strong bg-background text-text-strong rounded-sm border"
+    >
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button
+      id="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      class="min-h-xl min-w-xl border-stroke-strong bg-background text-text-strong rounded-sm border md:hidden"
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const nav = document.getElementById('site-nav');
+  const menuBtn = document.getElementById('menu-toggle');
+  const themeBtn = document.getElementById('theme-toggle');
+
+  function setMenu(open: boolean) {
+    if (!nav || !menuBtn) return;
+    nav.dataset.open = String(open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  const isOpen = () => nav?.dataset.open === 'true';
+
+  menuBtn?.addEventListener('click', () => setMenu(!isOpen()));
+  nav?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target as Node;
+    if (isOpen() && !nav?.contains(t) && !menuBtn?.contains(t)) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setMenu(false);
+      menuBtn?.focus();
+    }
+  });
+
+  function syncTheme() {
+    themeBtn?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  }
+  themeBtn?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      /* storage unavailable */
+    }
+    syncTheme();
+  });
+  syncTheme();
+
+  // Mark the section in view. Nothing is marked while the hero is in view.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#site-nav a'));
+  const ids = ['home', ...links.map((a) => a.getAttribute('href')?.slice(1) ?? '')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links) {
+            const on = a.getAttribute('href') === `#${entry.target.id}`;
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+  }
+</script>
