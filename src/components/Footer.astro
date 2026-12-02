@@ -1,10 +1,13 @@
 ---
+import { getEntry } from 'astro:content';
+
+const profile = await getEntry('profile', 'main');
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-stroke-weak text-text-weak text-sm border-t">
   <div class="px-md py-md gap-xs mx-auto flex max-w-5xl flex-wrap justify-between">
-    <span>© {year} Your Name</span>
+    <span>© {year} {profile?.data.name}</span>
     <a href="#home" class="text-brand font-semibold">Back to top</a>
   </div>
 </footer>

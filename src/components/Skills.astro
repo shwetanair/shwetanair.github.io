@@ -1,0 +1,26 @@
+---
+import Section from './Section.astro';
+
+interface Props {
+  groups: { group: string; items: string[] }[];
+}
+
+const { groups } = Astro.props;
+---
+
+<Section id="skills" title="Skills">
+  <div class="gap-lg grid md:grid-cols-3">
+    {
+      groups.map((g) => (
+        <div>
+          <h3 class="text-lg font-semibold">{g.group}</h3>
+          <ul class="mt-xs gap-xs flex flex-wrap">
+            {g.items.map((item) => (
+              <li class="bg-fill text-text-weak px-sm py-2xs text-sm rounded-sm">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

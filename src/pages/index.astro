@@ -1,9 +1,17 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Section from '../components/Section.astro';
 
-const sections = [
-  { id: 'about', title: 'About me' },
-  { id: 'skills', title: 'Skills' },
+const profile = await getEntry('profile', 'main');
+if (!profile) throw new Error('Missing profile entry: src/content/profile/main.md');
+const { headline, intro, resumeUrl, about, skills } = profile.data;
+
+// Filled in by M4 (projects), M5 (experience) and M7 (contact).
+const upcoming = [
   { id: 'projects', title: 'Portfolio and projects' },
   { id: 'experience', title: 'Experience and achievements' },
   { id: 'contact', title: 'Contact' },
@@ -12,20 +20,14 @@ const sections = [
 
 <Base>
   <div class="px-md mx-auto max-w-5xl">
-    <section id="home" class="py-3xl">
-      <h1 class="text-3xl font-bold md:text-4xl max-w-prose">
-        Senior software engineer who ships and explains the decisions behind it.
-      </h1>
-      <p class="text-lg text-text-weak mt-sm max-w-prose">
-        Placeholder hero. Real content arrives in M3.
-      </p>
-    </section>
+    <Hero headline={headline} intro={intro} resumeUrl={resumeUrl} />
+    <About paragraphs={about} />
+    <Skills groups={skills} />
     {
-      sections.map((s) => (
-        <section id={s.id} class="py-2xl">
-          <h2 class="text-2xl font-bold">{s.title}</h2>
-          <p class="text-text-weak mt-xs">Placeholder.</p>
-        </section>
+      upcoming.map((s) => (
+        <Section id={s.id} title={s.title}>
+          <p class="text-text-weak">Placeholder.</p>
+        </Section>
       ))
     }
   </div>

@@ -1,5 +1,5 @@
-// Content schemas (M2). Plain zod (v3, the version Astro 5 uses) so they can be
-// unit tested without Astro. If you upgrade to Astro 6, switch to zod 4.
+// Content schemas (M2). Plain zod (v4, matching Astro 6 and later) so they can be
+// unit tested without Astro.
 import { z } from 'zod';
 
 /** Month in YYYY-MM form. */
@@ -77,5 +77,20 @@ export const postSchema = z
     updated: z.coerce.date().optional(),
     tags: z.array(text).default([]),
     draft: z.boolean().default(false),
+  })
+  .strict();
+
+export const profileSchema = z
+  .object({
+    name: text,
+    role: text,
+    headline: text.max(120),
+    intro: text.max(280),
+    description: text.max(160),
+    about: z.array(text).min(1).max(3),
+    skills: z.array(z.object({ group: text, items: z.array(text).min(1) }).strict()).min(1),
+    resumeUrl: z.string().optional(),
+    email: z.string().email().optional(),
+    social: z.array(z.object({ label: text, url }).strict()).default([]),
   })
   .strict();

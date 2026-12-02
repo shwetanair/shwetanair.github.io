@@ -1,0 +1,15 @@
+---
+import Section from './Section.astro';
+
+interface Props {
+  paragraphs: string[];
+}
+
+const { paragraphs } = Astro.props;
+---
+
+<Section id="about" title="About me">
+  <div class="gap-sm grid max-w-prose">
+    {paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+</Section>

@@ -1,4 +1,9 @@
 ---
+import { getEntry } from 'astro:content';
+
+const profile = await getEntry('profile', 'main');
+if (!profile) throw new Error('Missing profile entry: src/content/profile/main.md');
+
 const links = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
@@ -17,7 +22,7 @@ const links = [
 
 <header class="site-header bg-background border-stroke-weak border-b">
   <div class="min-h-2xl px-md gap-xs mx-auto flex max-w-5xl items-center">
-    <a href="#home" class="text-lg font-bold tracking-tight mr-auto">Your Name</a>
+    <a href="#home" class="text-lg font-bold tracking-tight mr-auto">{profile.data.name}</a>
 
     <nav
       id="site-nav"

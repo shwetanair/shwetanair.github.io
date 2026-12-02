@@ -5,6 +5,7 @@ import {
   experienceSchema,
   monthString,
   postSchema,
+  profileSchema,
   projectSchema,
 } from '../../src/lib/schemas';
 
@@ -95,4 +96,30 @@ describe('postSchema', () => {
     expect(r.tags).toEqual([]);
     expect(r.draft).toBe(false);
   });
+});
+
+describe('profileSchema', () => {
+  const base = {
+    name: 'Ada',
+    role: 'Engineer',
+    headline: 'Builds things.',
+    intro: 'Intro.',
+    description: 'Portfolio.',
+    about: ['One paragraph.'],
+    skills: [{ group: 'Frontend', items: ['React'] }],
+  };
+  it('accepts a valid profile and defaults social', () => {
+    const r = profileSchema.parse(base);
+    expect(r.social).toEqual([]);
+  });
+  it('rejects a headline over 120 characters', () =>
+    expect(profileSchema.safeParse({ ...base, headline: 'x'.repeat(121) }).success).toBe(false));
+  it('rejects more than three about paragraphs', () =>
+    expect(profileSchema.safeParse({ ...base, about: ['a', 'b', 'c', 'd'] }).success).toBe(false));
+  it('rejects an empty skill group', () =>
+    expect(profileSchema.safeParse({ ...base, skills: [{ group: 'X', items: [] }] }).success).toBe(
+      false,
+    ));
+  it('rejects an invalid email', () =>
+    expect(profileSchema.safeParse({ ...base, email: 'nope' }).success).toBe(false));
 });

@@ -1,6 +1,6 @@
 # Portfolio (Astro + TypeScript + Tailwind v4)
 
-M0 foundations and M1 layout shell. Design tokens live in `src/styles/global.css` (source of truth: `style-guide.md`).
+M0 foundations, M1 layout shell, M2 content model, M3 hero, about and skills. Design tokens live in `src/styles/global.css` (source of truth: `style-guide.md`).
 
 ## Commands
 
@@ -30,3 +30,5 @@ Deploys run CI first (lint, format, type check, e2e). A failing check blocks the
 ## Content (M2)
 
 Entries are Markdown files with frontmatter in `src/content/projects`, `achievements` and `experience`. Schemas are in `src/lib/schemas.ts`; the build fails on invalid frontmatter (wrong type, missing field, unknown key, bad URL, non `YYYY-MM` dates). ADR and post schemas exist and are registered as collections in M11 and M12. Entries named "Placeholder" are sample text and must be replaced with verified facts.
+
+Your name, headline, bio and skills live in `src/content/profile/main.md`. Set `resumeUrl` there once the resume PDF exists (M6) and the Download resume button appears.

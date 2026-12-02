@@ -1,0 +1,81 @@
+---
+const nodes = [
+  { x: 12, y: 16, w: 128, h: 56, t: 'Visitor', s: 'mobile or desktop' },
+  { x: 166, y: 16, w: 128, h: 56, t: 'Portfolio', s: 'Astro, static', hot: true },
+  { x: 320, y: 16, w: 128, h: 56, t: 'Content', s: 'Markdown + Zod' },
+  { x: 12, y: 126, w: 128, h: 64, t: 'Demo app', s: 'own subdomain' },
+  { x: 166, y: 126, w: 128, h: 64, t: 'Members paywall', s: 'auth + Stripe', key: true },
+  { x: 320, y: 126, w: 128, h: 64, t: 'Dashboard', s: 'live data' },
+  { x: 125, y: 240, w: 210, h: 52, t: 'Postgres + Stripe', s: 'server-side entitlement check' },
+];
+---
+
+<figure class="bg-fill rounded-lg p-md shadow-raised">
+  <svg
+    viewBox="0 0 460 304"
+    role="img"
+    aria-label="Architecture sketch: a static Astro site linking to separately deployed demo apps, including a members paywall with auth and payments"
+    class="text-stroke-strong block h-auto w-full"
+  >
+    <defs>
+      <marker
+        id="arrow"
+        viewBox="0 0 10 10"
+        refX="9"
+        refY="5"
+        markerWidth="7"
+        markerHeight="7"
+        orient="auto"
+      >
+        <path d="M0 0L10 5L0 10z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    {
+      nodes.map((n) => (
+        <>
+          <rect
+            x={n.x}
+            y={n.y}
+            width={n.w}
+            height={n.h}
+            rx="8"
+            stroke-width={n.key ? 2.5 : 1.5}
+            class:list={[
+              n.hot ? 'fill-brand stroke-brand' : 'fill-background',
+              n.key ? 'stroke-brand' : !n.hot && 'stroke-stroke-strong',
+            ]}
+          />
+          <text
+            x={n.x + n.w / 2}
+            y={n.y + n.h / 2 - 3}
+            text-anchor="middle"
+            font-size="14"
+            class:list={['font-semibold', n.hot ? 'fill-background' : 'fill-text-strong']}
+          >
+            {n.t}
+          </text>
+          <text
+            x={n.x + n.w / 2}
+            y={n.y + n.h / 2 + 14}
+            text-anchor="middle"
+            font-size="12"
+            class:list={[n.hot ? 'fill-background' : 'fill-text-weak']}
+          >
+            {n.s}
+          </text>
+        </>
+      ))
+    }
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M140 44H164" marker-end="url(#arrow)"></path>
+      <path d="M294 44H318" marker-end="url(#arrow)"></path>
+      <path d="M230 72V98H76V122" marker-end="url(#arrow)"></path>
+      <path d="M230 72V122" marker-end="url(#arrow)"></path>
+      <path d="M230 72V98H384V122" marker-end="url(#arrow)"></path>
+      <path d="M230 190V236" marker-end="url(#arrow)"></path>
+    </g>
+  </svg>
+  <figcaption class="text-sm text-text-weak pt-sm">
+    Each project page opens with a sketch like this, then the decisions behind it.
+  </figcaption>
+</figure>
