@@ -114,6 +114,8 @@ describe('profileSchema', () => {
   });
   it('rejects a headline over 120 characters', () =>
     expect(profileSchema.safeParse({ ...base, headline: 'x'.repeat(121) }).success).toBe(false));
+  it('rejects an intro over 160 characters', () =>
+    expect(profileSchema.safeParse({ ...base, intro: 'x'.repeat(161) }).success).toBe(false));
   it('rejects more than three about paragraphs', () =>
     expect(profileSchema.safeParse({ ...base, about: ['a', 'b', 'c', 'd'] }).success).toBe(false));
   it('rejects an empty skill group', () =>

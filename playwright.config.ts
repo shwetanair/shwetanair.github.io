@@ -5,10 +5,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4321' },
+  use: { baseURL: 'http://localhost:4322' },
   webServer: {
-    command: 'npm run build && npm run preview -- --port 4321',
-    url: 'http://localhost:4321',
+    command: 'npm run build && npm run preview -- --port 4322',
+    url: 'http://localhost:4322',
     reuseExistingServer: !process.env.CI,
     env: { BASE_PATH: '/' },
   },

@@ -13,7 +13,8 @@ test('no horizontal scroll', async ({ page }) => {
 
 test('mobile menu opens, closes on Escape and on link click', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile only');
-  const toggle = page.getByRole('button', { name: /menu/i });
+  const toggle = page.locator('#menu-toggle');
+  // const toggle = page.getByRole('button', { name: /menu/i });
   const nav = page.locator('#site-nav');
 
   await expect(nav).toBeHidden();

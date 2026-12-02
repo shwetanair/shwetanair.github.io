@@ -85,7 +85,7 @@ export const profileSchema = z
     name: text,
     role: text,
     headline: text.max(120),
-    intro: text.max(280),
+    intro: text.max(160),
     description: text.max(160),
     about: z.array(text).min(1).max(3),
     skills: z.array(z.object({ group: text, items: z.array(text).min(1) }).strict()).min(1),
