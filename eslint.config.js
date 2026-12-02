@@ -7,4 +7,9 @@ export default [
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
+  {
+    // Config files run in Node, so allow its globals.
+    files: ['**/*.config.{js,mjs,ts}'],
+    languageOptions: { globals: { process: 'readonly' } },
+  },
 ];
