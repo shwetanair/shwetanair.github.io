@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = CollectionEntry<'projects'>['data'];
+
+const { title, summary, decision, role, kind, tags, stack, links } = Astro.props;
+const hasLinks = Boolean(links.demo || links.repo);
+---
+
+<article
+  class="bg-background border-stroke-weak p-md gap-xs shadow-raised flex h-full w-full flex-col rounded-md border"
+>
+  <p class="text-text-weak text-sm">{kind === 'case-study' ? 'Case study' : 'Project'} · {role}</p>
+  <h3 class="text-lg font-medium">{title}</h3>
+  <p class="text-text-weak">{summary}</p>
+  <p class="border-stroke-strong pl-sm text-sm border-l-4">
+    <span class="font-medium">Decision:</span>
+    {decision}
+  </p>
+  {
+    stack.length > 0 && (
+      <p class="text-text-weak text-sm">
+        <span class="font-medium">Stack:</span>
+        {stack.join(', ')}
+      </p>
+    )
+  }
+  <ul class="mt-auto pt-xs gap-xs flex flex-wrap">
+    {tags.map((t) => <li class="bg-fill text-text-weak px-xs py-2xs text-xs rounded-sm">{t}</li>)}
+  </ul>
+  {
+    hasLinks && (
+      <div class="gap-md flex">
+        {links.demo && (
+          <a
+            href={links.demo}
+            rel="noopener"
+            class="text-brand min-h-xl inline-flex items-center font-semibold"
+          >
+            Live demo
+          </a>
+        )}
+        {links.repo && (
+          <a
+            href={links.repo}
+            rel="noopener"
+            class="text-brand min-h-xl inline-flex items-center font-semibold"
+          >
+            Source
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>

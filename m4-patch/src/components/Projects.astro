@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import ProjectCard from './ProjectCard.astro';
+import { isPublished, sortProjects } from '../lib/projects';
+
+const projects = sortProjects((await getCollection('projects')).filter(isPublished));
+---
+
+<Section id="projects" title="Portfolio and projects">
+  <ul class="gap-md grid md:grid-cols-2 lg:grid-cols-3">
+    {
+      projects.map((p) => (
+        <li class="flex">
+          <ProjectCard {...p.data} />
+        </li>
+      ))
+    }
+  </ul>
+</Section>

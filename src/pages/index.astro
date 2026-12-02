@@ -4,15 +4,15 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
+import Projects from '../components/Projects.astro';
 import Section from '../components/Section.astro';
 
 const profile = await getEntry('profile', 'main');
 if (!profile) throw new Error('Missing profile entry: src/content/profile/main.md');
 const { headline, intro, resumeUrl, about, skills } = profile.data;
 
-// Filled in by M4 (projects), M5 (experience) and M7 (contact).
+// Filled in by M5 (experience) and M7 (contact).
 const upcoming = [
-  { id: 'projects', title: 'Portfolio and projects' },
   { id: 'experience', title: 'Experience and achievements' },
   { id: 'contact', title: 'Contact' },
 ];
@@ -23,6 +23,7 @@ const upcoming = [
     <Hero headline={headline} intro={intro} resumeUrl={resumeUrl} />
     <About paragraphs={about} />
     <Skills groups={skills} />
+    <Projects />
     {
       upcoming.map((s) => (
         <Section id={s.id} title={s.title}>
