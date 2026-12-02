@@ -59,8 +59,7 @@
   --color-fill: var(--c-fill);
   --color-background: var(--c-bg);
 
-  --font-sans:
-    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
