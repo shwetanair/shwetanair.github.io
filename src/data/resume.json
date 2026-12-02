@@ -1,0 +1,21 @@
+{
+  "summary": "Senior Software Engineer with 10+ years of experience delivering secure, scalable full stack web applications across the full software development life cycle (SDLC). Specializes in React, Redux, and JavaScript (ES6) front ends backed by Java and Spring web services, with a record of building reusable component libraries, leading code reviews, and mentoring engineers in Agile/Scrum teams. Pioneered team-wide adoption of generative AI (Claude) to automate workflows and reduce UI technical debt.",
+  "education": [
+    {
+      "degree": "Master of Science, Computer Science",
+      "school": "University of Texas at Dallas",
+      "location": "Richardson, TX",
+      "date": "2017-05"
+    },
+    {
+      "degree": "Bachelor of Engineering, Computer Science and Engineering",
+      "school": "Government College of Engineering",
+      "location": "Aurangabad, India",
+      "date": "2013-05"
+    }
+  ],
+  "additional": [
+    "Instructor, Computer Science Outreach, University of Texas at Dallas (May 2016 – May 2017): taught object-oriented programming, Java, and Android development to undergraduate students.",
+    "Languages: English, Hindi, Marathi (fluent); German (certified Level 2, European Standard)."
+  ]
+}

@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './Section.astro';
+import Button from './Button.astro';
+import { sortAchievements, sortExperience } from '../lib/timeline';
+import { formatPartialDate, formatRange } from '../lib/dates';
+
+interface Props {
+  resumeUrl?: string;
+}
+
+const { resumeUrl } = Astro.props;
+const experience = sortExperience(await getCollection('experience'));
+const achievements = sortAchievements(await getCollection('achievements'));
+---
+
+<Section id="experience" title="Experience and achievements">
+  <ol class="border-stroke-weak border-l-2">
+    {
+      experience.map((e) => (
+        <li class="pb-lg pl-md relative">
+          <span
+            aria-hidden="true"
+            class="bg-stroke-strong top-xs h-xs w-xs absolute left-0 -translate-x-1/2 rounded-full"
+          />
+          <h3 class="text-lg font-medium">{e.data.role}</h3>
+          <p class="text-text-weak text-sm">
+            {e.data.company}
+            {e.data.location ? `, ${e.data.location}` : ''} ·{' '}
+            {formatRange(e.data.start, e.data.end)}
+          </p>
+          <p class="mt-xs">{e.data.summary}</p>
+          {e.data.highlights.length > 0 && (
+            <ul class="mt-xs gap-2xs text-text-weak pl-md grid list-disc">
+              {e.data.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    achievements.length > 0 && (
+      <>
+        <h3 class="mt-xl text-xl font-semibold">Achievements</h3>
+        <ul class="mt-sm gap-md grid md:grid-cols-2">
+          {achievements.map((a) => (
+            <li class="bg-fill p-md rounded-md">
+              <p class="font-medium">{a.data.title}</p>
+              <p class="text-text-weak text-sm">
+                {a.data.org}
+                {a.data.date ? ` · ${formatPartialDate(a.data.date)}` : ''}
+              </p>
+              <p class="mt-xs">{a.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  {
+    resumeUrl && (
+      <div class="mt-lg">
+        <Button href={resumeUrl} variant="secondary">
+          Download resume (PDF)
+        </Button>
+      </div>
+    )
+  }
+</Section>

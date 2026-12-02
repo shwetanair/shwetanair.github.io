@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { getCollection, getEntry } from 'astro:content';
+import resumeData from '../data/resume.json';
+import { resumeSchema } from '../lib/schemas';
+import { sortExperience } from '../lib/timeline';
+import { formatPartialDate, formatRange } from '../lib/dates';
+
+const profile = await getEntry('profile', 'main');
+if (!profile) throw new Error('Missing profile entry: src/content/profile/main.md');
+
+const resume = resumeSchema.parse(resumeData);
+const experience = sortExperience(await getCollection('experience'));
+const { name, email, social, skills } = profile.data;
+const linkedin = social.find((s) => /linkedin/i.test(s.label) || /linkedin\.com/i.test(s.url));
+const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+// No phone number is rendered here on purpose: this page and its PDF are public.
+const contact = [email, linkedin ? display(linkedin.url) : undefined].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="en" data-brand="warm" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{name}</title></head
+  >: Resume
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <body class="bg-background text-text-strong font-sans text-sm">
+    <main class="px-md py-lg mx-auto max-w-4xl print:p-0">
+      <header>
+        <h1 class="text-2xl font-bold">{name}</h1>
+        <p class="text-text-weak">{contact.join(' | ')}</p>
+      </header>
+
+      <section class="mt-md">
+        <h2 class="border-stroke-weak pb-2xs text-base font-bold border-b">Summary</h2>
+        <p class="mt-xs">{resume.summary}</p>
+      </section>
+
+      <section class="mt-md">
+        <h2 class="border-stroke-weak pb-2xs text-base font-bold border-b">
+          Professional experience
+        </h2>
+        {
+          experience.map((e) => (
+            <div class="mt-sm break-inside-avoid">
+              <p class="font-semibold">
+                {e.data.role} | {e.data.company}
+                {e.data.location ? `, ${e.data.location}` : ''} |{' '}
+                {formatRange(e.data.start, e.data.end)}
+              </p>
+              <ul class="mt-2xs gap-2xs pl-md grid list-disc">
+                {e.data.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="mt-md break-inside-avoid">
+        <h2 class="border-stroke-weak pb-2xs text-base font-bold border-b">Education</h2>
+        {
+          resume.education.map((ed) => (
+            <p class="mt-xs">
+              <span class="font-semibold">{ed.degree}</span> | {ed.school}
+              {ed.location ? `, ${ed.location}` : ''} | {formatPartialDate(ed.date)}
+            </p>
+          ))
+        }
+      </section>
+
+      {
+        resume.additional.length > 0 && (
+          <section class="mt-md break-inside-avoid">
+            <h2 class="border-stroke-weak pb-2xs text-base font-bold border-b">Additional</h2>
+            <ul class="mt-xs gap-2xs pl-md grid list-disc">
+              {resume.additional.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <section class="mt-md break-inside-avoid">
+        <h2 class="border-stroke-weak pb-2xs text-base font-bold border-b">Technical skills</h2>
+        <ul class="mt-xs gap-2xs grid">
+          {
+            skills.map((g) => (
+              <li>
+                <span class="font-semibold">{g.group}:</span> {g.items.join(', ')}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </body>
+
+
+</html>

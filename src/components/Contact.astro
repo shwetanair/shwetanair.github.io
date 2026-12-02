@@ -1,0 +1,183 @@
+---
+import Section from './Section.astro';
+import Button from './Button.astro';
+
+interface Props {
+  email?: string;
+  social: { label: string; url: string }[];
+  formEndpoint?: string;
+}
+
+const { email, social, formEndpoint } = Astro.props;
+// The mailto link is assembled in the browser so the address is not plain text in the HTML.
+const [user, domain] = email ? email.split('@') : [];
+const field =
+  'min-h-xl border-stroke-strong bg-background px-sm py-xs w-full rounded-sm border aria-invalid:border-brand aria-invalid:border-2';
+---
+
+<Section id="contact" title="Contact">
+  <div class="bg-fill p-md md:p-xl rounded-lg">
+    <p class="max-w-prose">
+      I’m open to conversations about senior and lead engineering roles. The best way to reach me is
+      by email or LinkedIn.
+    </p>
+    <div class="mt-md gap-sm flex flex-wrap">
+      {
+        email && (
+          <Button href="#contact" id="email-link" data-user={user} data-domain={domain}>
+            Email me
+          </Button>
+        )
+      }
+      {
+        social.map((s) => (
+          <Button href={s.url} variant="secondary" rel="noopener">
+            {s.label}
+          </Button>
+        ))
+      }
+    </div>
+    {
+      email && (
+        <noscript>
+          <p class="mt-sm text-sm">
+            Email: {user} [at] {domain}
+          </p>
+        </noscript>
+      )
+    }
+
+    {
+      formEndpoint && (
+        <form
+          id="contact-form"
+          action={formEndpoint}
+          method="post"
+          novalidate
+          class="mt-lg gap-sm grid max-w-prose"
+        >
+          <div>
+            <label for="cf-name" class="font-medium">
+              Name
+            </label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="err-name"
+              class={field}
+            />
+            <p id="err-name" class="text-sm font-medium" />
+          </div>
+          <div>
+            <label for="cf-email" class="font-medium">
+              Email
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="err-email"
+              class={field}
+            />
+            <p id="err-email" class="text-sm font-medium" />
+          </div>
+          <div>
+            <label for="cf-message" class="font-medium">
+              Message
+            </label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="5"
+              required
+              aria-describedby="err-message"
+              class={field}
+            />
+            <p id="err-message" class="text-sm font-medium" />
+          </div>
+          <div class="sr-only" aria-hidden="true">
+            <label for="cf-extra">Leave this field empty</label>
+            <input id="cf-extra" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button
+            type="submit"
+            class="min-h-xl px-md bg-brand text-background border-brand w-fit rounded-sm border font-semibold"
+          >
+            Send message
+          </button>
+          <p id="form-status" role="status" class="text-sm font-medium" />
+        </form>
+      )
+    }
+  </div>
+</Section>
+
+<script>
+  import { validateContact } from '../lib/contact';
+
+  const link = document.getElementById('email-link');
+  if (link instanceof HTMLAnchorElement && link.dataset.user && link.dataset.domain) {
+    link.href = `mailto:${link.dataset.user}@${link.dataset.domain}`;
+  }
+
+  const form = document.getElementById('contact-form');
+  if (form instanceof HTMLFormElement) {
+    const status = document.getElementById('form-status');
+    const say = (text: string) => {
+      if (status) status.textContent = text;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const result = validateContact({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        message: String(data.get('message') ?? ''),
+        honeypot: String(data.get('_gotcha') ?? ''),
+      });
+
+      for (const field of ['name', 'email', 'message'] as const) {
+        const message = result.errors[field] ?? '';
+        const err = document.getElementById(`err-${field}`);
+        if (err) err.textContent = message;
+        const input = form.elements.namedItem(field);
+        if (input instanceof HTMLElement) {
+          if (message) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        }
+      }
+
+      if (result.spam) {
+        say('Thanks, your message was sent.'); // bots get no signal
+        return;
+      }
+      if (!result.ok) {
+        say('');
+        return;
+      }
+
+      say('Sending…');
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          say('Thanks, your message was sent.');
+        } else {
+          say('Something went wrong. Please email me instead.');
+        }
+      } catch {
+        say('Something went wrong. Please email me instead.');
+      }
+    });
+  }
+</script>

@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 /** Month in YYYY-MM form. */
 export const monthString = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY-MM');
+/** Year or month: YYYY or YYYY-MM. */
+export const partialDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Use YYYY or YYYY-MM');
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase-kebab-case');
 const url = z.string().url();
 const text = z.string().min(1);
@@ -32,8 +34,8 @@ export const experienceSchema = z
   .object({
     company: text,
     role: text,
-    start: monthString,
-    end: monthString.or(z.literal('present')).default('present'),
+    start: partialDate,
+    end: partialDate.or(z.literal('present')).default('present'),
     location: z.string().optional(),
     summary: text,
     highlights: z.array(text).default([]),
@@ -48,7 +50,7 @@ export const achievementSchema = z
   .object({
     title: text,
     org: text,
-    date: monthString,
+    date: partialDate.optional(),
     description: text,
     link: url.optional(),
     featured: z.boolean().default(false),
@@ -91,6 +93,21 @@ export const profileSchema = z
     skills: z.array(z.object({ group: text, items: z.array(text).min(1) }).strict()).min(1),
     resumeUrl: z.string().optional(),
     email: z.string().email().optional(),
+    formEndpoint: url.optional(),
     social: z.array(z.object({ label: text, url }).strict()).default([]),
+  })
+  .strict();
+
+export const resumeSchema = z
+  .object({
+    summary: text,
+    education: z
+      .array(
+        z
+          .object({ degree: text, school: text, location: text.optional(), date: partialDate })
+          .strict(),
+      )
+      .min(1),
+    additional: z.array(text).default([]),
   })
   .strict();
