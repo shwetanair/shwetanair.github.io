@@ -1,20 +1,21 @@
 ---
+// Only parts the site builds today: static Astro pages, Markdown content validated by Zod,
+// case study pages, a click-to-load sandboxed demo, and a resume PDF generated in CI.
 const nodes = [
   { x: 12, y: 16, w: 128, h: 56, t: 'Visitor', s: 'mobile or desktop' },
   { x: 166, y: 16, w: 128, h: 56, t: 'Portfolio', s: 'Astro, static', hot: true },
   { x: 320, y: 16, w: 128, h: 56, t: 'Content', s: 'Markdown + Zod' },
-  { x: 12, y: 126, w: 128, h: 64, t: 'Demo app', s: 'own subdomain' },
-  { x: 166, y: 126, w: 128, h: 64, t: 'Members paywall', s: 'auth + Stripe', key: true },
-  { x: 320, y: 126, w: 128, h: 64, t: 'Dashboard', s: 'live data' },
-  { x: 125, y: 240, w: 210, h: 52, t: 'Postgres + Stripe', s: 'server-side entitlement check' },
+  { x: 12, y: 126, w: 128, h: 64, t: 'Case studies', s: 'one page per project' },
+  { x: 166, y: 126, w: 128, h: 64, t: 'Demo app', s: 'click to load, sandboxed', key: true },
+  { x: 320, y: 126, w: 128, h: 64, t: 'Resume PDF', s: 'built in CI' },
 ];
 ---
 
 <figure class="bg-fill rounded-lg p-md shadow-raised">
   <svg
-    viewBox="0 0 460 304"
+    viewBox="0 0 460 206"
     role="img"
-    aria-label="Architecture sketch: a static Astro site linking to separately deployed demo apps, including a members paywall with auth and payments"
+    aria-label="Architecture sketch: a visitor reaches a static Astro site built from Markdown content. The site serves case study pages, a sandboxed demo that loads on click, and a resume PDF built in CI"
     class="text-stroke-strong block h-auto w-full"
   >
     <defs>
@@ -72,7 +73,6 @@ const nodes = [
       <path d="M230 72V98H76V122" marker-end="url(#arrow)"></path>
       <path d="M230 72V122" marker-end="url(#arrow)"></path>
       <path d="M230 72V98H384V122" marker-end="url(#arrow)"></path>
-      <path d="M230 190V236" marker-end="url(#arrow)"></path>
     </g>
   </svg>
   <figcaption class="text-sm text-text-weak pt-sm">
