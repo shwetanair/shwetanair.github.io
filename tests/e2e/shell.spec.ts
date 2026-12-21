@@ -65,3 +65,10 @@ test('skip link moves focus to main content', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
 });
+
+test('header links return to the home page from a case study', async ({ page, isMobile }) => {
+  await page.goto('/projects/claude-adoption/');
+  if (isMobile) await page.getByRole('button', { name: /menu/i }).click();
+  await page.locator('#site-nav').getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(/\/#about$/);
+});

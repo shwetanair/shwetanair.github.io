@@ -12,7 +12,7 @@ const projects = sortProjects((await getCollection('projects')).filter(isPublish
     {
       projects.map((p) => (
         <li class="flex">
-          <ProjectCard {...p.data} />
+          <ProjectCard {...p.data} slug={p.id} />
         </li>
       ))
     }

@@ -18,3 +18,4 @@ playwright/.cache/
 npm-debug.log*
 .DS_Store
 portfolio.zip
+.lighthouseci/
