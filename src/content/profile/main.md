@@ -50,7 +50,7 @@ skills:
         API testing with Postman,
         Mentoring,
       ]
-socials:
+social:
   - name: LinkedIn
     url: https://www.linkedin.com/in/nairshweta/
     hoverColor: '#0a66c2'

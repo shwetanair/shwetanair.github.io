@@ -1,7 +1,7 @@
 ---
 export interface SocialItem {
   name: string;
-  href: string;
+  url: string;
   hoverColor: string;
   path: string;
 }
@@ -31,7 +31,7 @@ const { socials = defaultSocials, showLabels = false, class: className = '' } = 
       return (
         <li>
           <a
-            href={item.href}
+            href={item.url}
             aria-label={item.name}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
@@ -39,7 +39,7 @@ const { socials = defaultSocials, showLabels = false, class: className = '' } = 
             class="social-link"
           >
             <svg
-              xmlns="http://w3.org"
+              xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
               width="22"

@@ -12,7 +12,7 @@ if (!profile) throw new Error('Missing profile entry: src/content/profile/main.m
 const resume = resumeSchema.parse(resumeData);
 const experience = sortExperience(await getCollection('experience'));
 const { name, email, social, skills } = profile.data;
-const linkedin = social.find((s) => /linkedin/i.test(s.label) || /linkedin\.com/i.test(s.url));
+const linkedin = social.find((s) => /linkedin/i.test(s.name) || /linkedin\.com/i.test(s.url));
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 // No phone number is rendered here on purpose: this page and its PDF are public.
 const contact = [email, linkedin ? display(linkedin.url) : undefined].filter(Boolean);

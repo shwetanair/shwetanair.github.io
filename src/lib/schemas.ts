@@ -7,7 +7,7 @@ export const monthString = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Use YYYY
 /** Year or month: YYYY or YYYY-MM. */
 export const partialDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Use YYYY or YYYY-MM');
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase-kebab-case');
-const url = z.string().url();
+const url = z.url();
 const text = z.string().min(1);
 
 export const projectSchema = z
@@ -92,9 +92,20 @@ export const profileSchema = z
     about: z.array(text).min(1).max(3),
     skills: z.array(z.object({ group: text, items: z.array(text).min(1) }).strict()).min(1),
     resumeUrl: z.string().optional(),
-    email: z.string().email().optional(),
+    email: z.email().optional(),
     formEndpoint: url.optional(),
-    social: z.array(z.object({ label: text, url }).strict()).default([]),
+    social: z
+      .array(
+        z
+          .object({
+            name: text,
+            url,
+            hoverColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex colour'),
+            path: text,
+          })
+          .strict(),
+      )
+      .default([]),
   })
   .strict();
 
