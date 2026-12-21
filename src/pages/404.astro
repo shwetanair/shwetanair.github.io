@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+
+const profile = await getEntry('profile', 'main');
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Page not found" description="This page does not exist." indexable={false}>
+  <section class="px-md mx-auto max-w-5xl py-2xl">
+    <h1 class="text-2xl font-bold md:text-3xl">Page not found</h1>
+    <p class="mt-md max-w-prose">
+      The page you were looking for has moved or does not exist. Head back to
+      {profile?.data.name}’s portfolio to find projects and experience.
+    </p>
+    <p class="mt-md">
+      <a href={base} class="text-brand min-h-xl inline-flex items-center font-semibold">
+        Back to the home page
+      </a>
+    </p>
+  </section>
+</Base>

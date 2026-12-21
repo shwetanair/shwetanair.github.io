@@ -1,10 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 
-type Props = CollectionEntry<'projects'>['data'];
+type Props = CollectionEntry<'projects'>['data'] & { slug: string };
 
-const { title, summary, decision, role, kind, tags, stack, links } = Astro.props;
+const { slug, title, summary, decision, role, kind, tags, stack, links } = Astro.props;
 const hasLinks = Boolean(links.demo || links.repo);
+const base = import.meta.env.BASE_URL;
 ---
 
 <article
@@ -28,6 +29,14 @@ const hasLinks = Boolean(links.demo || links.repo);
   <ul class="mt-auto pt-xs gap-xs flex flex-wrap">
     {tags.map((t) => <li class="bg-fill text-text-weak px-xs py-2xs text-xs rounded-sm">{t}</li>)}
   </ul>
+  <div class="gap-md flex">
+    <a
+      href={`${base}projects/${slug}/`}
+      class="text-brand min-h-xl inline-flex items-center font-semibold"
+    >
+      Read the case study<span class="sr-only"> for {title}</span>
+    </a>
+  </div>
   {
     hasLinks && (
       <div class="gap-md flex">

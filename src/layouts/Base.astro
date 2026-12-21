@@ -7,6 +7,10 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Set to false for pages that should not be indexed (404, resume). */
+  indexable?: boolean;
+  /** Page type for Open Graph. */
+  ogType?: 'website' | 'article';
 }
 
 // Prefix public assets with the base path (needed on GitHub Pages project sites).
@@ -18,7 +22,26 @@ if (!profile) throw new Error('Missing profile entry: src/content/profile/main.m
 const {
   title = `${profile.data.name}: ${profile.data.role}`,
   description = profile.data.description,
+  indexable = true,
+  ogType = 'website',
 } = Astro.props;
+
+// Canonical and Open Graph URLs need an absolute site URL. Local builds fall back to localhost.
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const image = new URL(`${assetBase}/og-image.png`, site).href;
+
+// Structured data for the home page: a Person entity for search engines.
+const isHome = Astro.url.pathname === import.meta.env.BASE_URL || Astro.url.pathname === '/';
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.data.name,
+  jobTitle: profile.data.role,
+  description: profile.data.description,
+  url: new URL(import.meta.env.BASE_URL, site).href,
+  sameAs: profile.data.social.map((s) => s.url).filter((u) => u.startsWith('http')),
+});
 ---
 
 <!doctype html>
@@ -28,6 +51,20 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {indexable && <link rel="canonical" href={canonical} />}
+    {!indexable && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    {isHome && indexable && <script type="application/ld+json" set:html={personJsonLd} />}
     <link rel="icon" href={`${assetBase}/favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

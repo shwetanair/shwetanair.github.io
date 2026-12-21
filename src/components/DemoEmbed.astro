@@ -1,0 +1,46 @@
+---
+interface Props {
+  src: string;
+  title: string;
+}
+
+const { src, title } = Astro.props;
+---
+
+<div class="demo-embed" data-src={src} data-title={title}>
+  <button
+    type="button"
+    data-load-demo
+    class="min-h-xl px-md bg-brand text-background border-brand rounded-sm border font-semibold"
+  >
+    Load live demo
+  </button>
+  <p class="text-text-weak mt-xs text-sm">
+    The demo runs on its own site and loads only when you ask.
+    <a href={src} rel="noopener" target="_blank" class="text-brand font-semibold">
+      Open the demo in a new tab
+    </a>
+  </p>
+</div>
+
+<script>
+  // The iframe is created on click, so nothing from the demo loads until the visitor asks.
+  // The sandbox allows scripts and forms but not same-origin access to this site.
+  for (const wrap of document.querySelectorAll<HTMLElement>('.demo-embed')) {
+    const button = wrap.querySelector<HTMLButtonElement>('[data-load-demo]');
+    const src = wrap.dataset.src;
+    const title = wrap.dataset.title ?? 'Demo';
+    button?.addEventListener('click', () => {
+      if (!src) return;
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = title;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer';
+      frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-popups');
+      frame.className = 'mt-sm w-full rounded-md border';
+      frame.style.minHeight = '480px';
+      wrap.replaceChildren(frame);
+    });
+  }
+</script>

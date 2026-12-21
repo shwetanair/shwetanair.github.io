@@ -4,6 +4,8 @@ import { getEntry } from 'astro:content';
 const profile = await getEntry('profile', 'main');
 if (!profile) throw new Error('Missing profile entry: src/content/profile/main.md');
 
+// Links point at the home page so they also work from project pages.
+const base = import.meta.env.BASE_URL;
 const links = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
@@ -22,7 +24,8 @@ const links = [
 
 <header class="site-header bg-background border-stroke-weak border-b">
   <div class="min-h-2xl px-md gap-xs mx-auto flex max-w-5xl items-center">
-    <a href="#home" class="text-lg font-bold tracking-tight mr-auto">{profile.data.name}</a>
+    <a href={`${base}#home`} class="text-lg font-bold tracking-tight mr-auto">{profile.data.name}</a
+    >
 
     <nav
       id="site-nav"
@@ -35,7 +38,7 @@ const links = [
           links.map((l) => (
             <li>
               <a
-                href={l.href}
+                href={`${base}${l.href}`}
                 class="min-h-xl px-sm text-text-weak hover:bg-fill hover:text-text-strong aria-[current=true]:text-brand flex items-center rounded-sm font-medium"
               >
                 {l.label}
@@ -114,14 +117,14 @@ const links = [
 
   // Mark the section in view. Nothing is marked while the hero is in view.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#site-nav a'));
-  const ids = ['home', ...links.map((a) => a.getAttribute('href')?.slice(1) ?? '')];
+  const ids = ['home', ...links.map((a) => a.hash.slice(1))];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           for (const a of links) {
-            const on = a.getAttribute('href') === `#${entry.target.id}`;
+            const on = a.hash === `#${entry.target.id}`;
             if (on) a.setAttribute('aria-current', 'true');
             else a.removeAttribute('aria-current');
           }

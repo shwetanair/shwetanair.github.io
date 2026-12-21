@@ -1,0 +1,112 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { isPublished } from '../../lib/projects';
+import { isEmbeddableDemo } from '../../lib/demo';
+import DemoEmbed from '../../components/DemoEmbed.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).filter(isPublished);
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, decision, role, stack, results, links } = entry.data;
+const { Content } = await render(entry);
+const base = import.meta.env.BASE_URL;
+
+// Architecture decision records for this project (M12). Empty until ADRs are written.
+const adrs = (await getCollection('adrs'))
+  .filter((adr) => adr.data.project === entry.id)
+  .sort((a, b) => a.data.date.localeCompare(b.data.date));
+const demoSrc = links.demo && isEmbeddableDemo(links.demo) ? links.demo : undefined;
+---
+
+<Base title={`${title} · Case study`} description={summary} ogType="article">
+  <article class="px-md mx-auto max-w-3xl py-2xl">
+    <p class="text-text-weak text-sm">
+      <a href={`${base}#projects`} class="text-brand font-semibold">Back to projects</a>
+    </p>
+    <h1 class="mt-xs text-2xl font-bold md:text-3xl">{title}</h1>
+    <p class="text-text-weak mt-xs">{role}</p>
+    <p class="mt-md text-lg">{summary}</p>
+    <p class="border-stroke-strong pl-sm mt-md border-l-4">
+      <span class="font-medium">Decision:</span>
+      {decision}
+    </p>
+
+    {
+      stack.length > 0 && (
+        <p class="text-text-weak mt-md text-sm">
+          <span class="font-medium">Stack:</span> {stack.join(', ')}
+        </p>
+      )
+    }
+
+    {
+      results.length > 0 && (
+        <section class="mt-lg" aria-labelledby="results-title">
+          <h2 id="results-title" class="text-xl font-semibold">
+            Results
+          </h2>
+          <ul class="mt-xs list-disc pl-md">
+            {results.map((r) => (
+              <li>{r}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="mt-lg">
+      <Content />
+    </div>
+
+    {
+      demoSrc && (
+        <section class="mt-lg" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="text-xl font-semibold">
+            Demo
+          </h2>
+          <DemoEmbed src={demoSrc} title={`${title} demo`} />
+        </section>
+      )
+    }
+
+    {
+      adrs.length > 0 && (
+        <section class="mt-lg" aria-labelledby="adr-title">
+          <h2 id="adr-title" class="text-xl font-semibold">
+            Architecture decisions
+          </h2>
+          <ul class="mt-xs gap-md grid">
+            {adrs.map((adr) => (
+              <li class="border-stroke-weak p-md rounded-md border">
+                <h3 class="font-medium">{adr.data.title}</h3>
+                <p class="text-text-weak text-sm">
+                  {adr.data.status} · {adr.data.date}
+                </p>
+                <p class="mt-xs">{adr.data.decision}</p>
+                <p class="text-text-weak mt-xs text-sm">{adr.data.consequences}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      links.repo && (
+        <p class="mt-lg">
+          <a
+            href={links.repo}
+            rel="noopener"
+            class="text-brand min-h-xl inline-flex items-center font-semibold"
+          >
+            View the source
+          </a>
+        </p>
+      )
+    }
+  </article>
+</Base>

@@ -1,6 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { achievementSchema, experienceSchema, profileSchema, projectSchema } from './lib/schemas';
+import {
+  achievementSchema,
+  adrSchema,
+  experienceSchema,
+  profileSchema,
+  projectSchema,
+} from './lib/schemas';
 
 const markdown = (base: string) => glob({ pattern: '**/*.md', base });
 
@@ -15,4 +21,5 @@ export const collections = {
     loader: markdown('./src/content/experience'),
     schema: experienceSchema,
   }),
+  adrs: defineCollection({ loader: markdown('./src/content/adrs'), schema: adrSchema }),
 };
