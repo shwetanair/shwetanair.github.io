@@ -1,15 +1,15 @@
 ---
 import Section from './Section.astro';
-import SocialLinks from './SocialLinks.astro';
+import SocialLinks, { type SocialItem } from './SocialLinks.astro';
 
 interface Props {
   email?: string;
-  socials: { name: string; url: string; hoverColor: string }[];
+  socials?: SocialItem[];
   formEndpoint?: string;
 }
 
 const { email, socials, formEndpoint } = Astro.props;
-// The mailto link is assembled in the browser so the address is not plain text in the HTML.
+// The address is split here so the plain-text copy only appears inside <noscript>.
 const [user, domain] = email ? email.split('@') : [];
 const field =
   'min-h-xl border-stroke-strong bg-background px-sm py-xs w-full rounded-sm border aria-invalid:border-brand aria-invalid:border-2';
@@ -22,10 +22,7 @@ const field =
       by email or LinkedIn.
     </p>
     <div class="mt-md gap-sm flex flex-wrap">
-      <section id="contact">
-        <h2>Get in Touch</h2>
-        <SocialLinks showLabels socials/>
-      </section>
+      <SocialLinks showLabels socials={socials} />
     </div>
     {
       email && (
@@ -109,11 +106,6 @@ const field =
 
 <script>
   import { validateContact } from '../lib/contact';
-
-  const link = document.getElementById('email-link');
-  if (link instanceof HTMLAnchorElement && link.dataset.user && link.dataset.domain) {
-    link.href = `mailto:${link.dataset.user}@${link.dataset.domain}`;
-  }
 
   const form = document.getElementById('contact-form');
   if (form instanceof HTMLFormElement) {
