@@ -3,8 +3,8 @@
 name: 'Shweta Nair'
 email: shwetanair29@gmail.com
 role: 'Senior Software Engineer'
-headline: 'Senior software engineer building fast, scalable web experiences.'
-intro: '10+ years turning complex business needs into dependable web apps. React and Java specialist; I lead AI adoption to ship faster.'
+headline: 'Senior full stack engineer, from data warehouse migrations to React and Java apps.'
+intro: '10+ years building secure, scalable web apps across the SDLC. I write dependable code, build shared component libraries and mentor engineers in Agile teams.'
 # headline: 'Senior Software Engineer who builds fast, scalable web experiences and the teams behind them.'
 # intro: 'Senior full stack engineer with 10+ years turning complex business needs into polished, dependable web apps. I specialize in React and Java, build reusable UI systems whole teams rely on, and lead AI adoption to ship faster with less tech debt. See how I solve problems.'
 description: 'Portfolio of a senior software engineer: projects, architecture decisions, experience and resume.'
