@@ -1,14 +1,14 @@
 ---
 import Section from './Section.astro';
-import Button from './Button.astro';
+import SocialLinks from './SocialLinks.astro';
 
 interface Props {
   email?: string;
-  social: { label: string; url: string }[];
+  socials: { name: string; url: string; hoverColor: string }[];
   formEndpoint?: string;
 }
 
-const { email, social, formEndpoint } = Astro.props;
+const { email, socials, formEndpoint } = Astro.props;
 // The mailto link is assembled in the browser so the address is not plain text in the HTML.
 const [user, domain] = email ? email.split('@') : [];
 const field =
@@ -22,20 +22,10 @@ const field =
       by email or LinkedIn.
     </p>
     <div class="mt-md gap-sm flex flex-wrap">
-      {
-        email && (
-          <Button href="#contact" id="email-link" data-user={user} data-domain={domain}>
-            Email me
-          </Button>
-        )
-      }
-      {
-        social.map((s) => (
-          <Button href={s.url} variant="secondary" rel="noopener">
-            {s.label}
-          </Button>
-        ))
-      }
+      <section id="contact">
+        <h2>Get in Touch</h2>
+        <SocialLinks showLabels socials/>
+      </section>
     </div>
     {
       email && (

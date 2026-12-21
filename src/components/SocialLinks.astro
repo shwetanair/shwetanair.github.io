@@ -1,0 +1,85 @@
+---
+export interface SocialItem {
+  name: string;
+  href: string;
+  hoverColor: string;
+  path: string;
+}
+
+interface Props {
+  socials?: SocialItem[];
+  showLabels?: boolean;
+  class?: string;
+}
+
+const defaultSocials: SocialItem[] = [
+  {
+    name: 'Email',
+    url: 'mailto:shwetanair29@gmail.com',
+    hoverColor: '#ea4335',
+    path: 'M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z',
+  },
+];
+
+const { socials = defaultSocials, showLabels = false, class: className = '' } = Astro.props;
+---
+
+<ul class:list={['social-list', className]}>
+  {
+    socials.map((item) => {
+      const isExternal = item.url.startsWith('http');
+      return (
+        <li>
+          <a
+            href={item.href}
+            aria-label={item.name}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            style={`--hover-color: ${item.hoverColor}`}
+            class="social-link"
+          >
+            <svg
+              xmlns="http://w3.org"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path d={item.path} />
+            </svg>
+            {showLabels && <span>{item.name}</span>}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .social-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: var(--hover-color);
+    transform: translateY(-2px);
+  }
+</style>

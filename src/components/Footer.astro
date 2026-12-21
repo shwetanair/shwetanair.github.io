@@ -1,4 +1,5 @@
 ---
+import SocialLinks from "./SocialLinks.astro";
 import { getEntry } from 'astro:content';
 
 const profile = await getEntry('profile', 'main');
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
 
 <footer class="border-stroke-weak text-text-weak text-sm border-t">
   <div class="px-md py-md gap-xs mx-auto flex max-w-5xl flex-wrap justify-between">
-    <span>© {year} {profile?.data.name}</span>
+    <span>© {year} {profile?.data.name}</span><SocialLinks />
     <a href="#home" class="text-brand font-semibold">Back to top</a>
   </div>
 </footer>

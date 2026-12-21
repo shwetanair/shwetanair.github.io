@@ -1,12 +1,12 @@
 ---
-title: 'Placeholder: Members Paywall'
-summary: 'Auth, subscriptions, and gated posts built from scratch.'
-decision: 'Server-render premium content after the entitlement check, never hide it with CSS.'
-role: 'Placeholder role'
-featured: true
-order: 1
+title: 'Members paywall (planned)'
+summary: 'Planned showcase of authentication, subscriptions and gated content. Not built yet.'
+decision: 'Server-render premium content only after the entitlement check, never hide it with CSS.'
+role: 'Planned'
+order: 9
 tags: [auth, payments]
 stack: [Next.js, Stripe, Postgres]
+draft: true
 ---
 
-Placeholder body. Replace with the real overview, architecture and tradeoffs.
+Planned. Stays a draft, and hidden from the site, until it exists.
